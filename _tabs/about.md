@@ -2,10 +2,10 @@
 title: About
 icon: fas fa-info-circle
 order: 5
-description: "인프라 엔지니어 장종원(Miles, Jongwon Jang)의 블로그 rootshift. 리눅스·AIX 서버, Db2·PostgreSQL 등 이기종 DB 운영, 장애 트러블슈팅, 오픈소스 기여와 DevOps/SRE 전환 기록."
+description: "인프라 엔지니어 Miles의 블로그 rootshift. 리눅스·AIX 서버, Db2·PostgreSQL 등 이기종 DB 운영, 장애 트러블슈팅, 오픈소스 기여와 DevOps/SRE 전환 기록."
 ---
 
-# 안녕하세요, 장종원(Miles)입니다
+# 안녕하세요, Miles(rootshift)입니다
 
 24시간 멈추면 안 되는 운영 현장에서 인프라를 맡고 있는 엔지니어입니다.
 서버 500대 이상(Linux, AIX, Windows)과 10종이 넘는 데이터베이스, 네트워크 장비를 교대근무로 운영하고 있습니다.
