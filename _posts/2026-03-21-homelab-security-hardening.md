@@ -11,7 +11,7 @@ tags: [보안, cloudflare, n8n, telegram, zero-trust, devops]
 
 n8n 도커 올리고, 텔레그램 봇 연결하고, 도메인 붙이고 — 다 됐다 싶었는데 돌아보니 구멍이 몇 개 있었다.
 
-- `n8n.rootshift.dev` → 인터넷에 로그인 페이지가 그냥 열려있음
+- `n8n.example.com` → 인터넷에 로그인 페이지가 그냥 열려있음
 - 텔레그램 봇 → 아무나 메시지 보낼 수 있음
 - 블로그 글에 내부 도메인 노출
 
@@ -23,10 +23,10 @@ n8n 도커 올리고, 텔레그램 봇 연결하고, 도메인 붙이고 — 다
 
 ### 상황
 
-n8n을 `n8n.rootshift.dev` 도메인으로 외부에서 접근 가능하게 설정해뒀다. 문제는 n8n 로그인 페이지가 그냥 인터넷에 열려있다는 것.
+n8n을 `n8n.example.com` 도메인으로 외부에서 접근 가능하게 설정해뒀다. 문제는 n8n 로그인 페이지가 그냥 인터넷에 열려있다는 것.
 
 ```bash
-curl -o /dev/null -w "%{http_code}" https://n8n.rootshift.dev
+curl -o /dev/null -w "%{http_code}" https://n8n.example.com
 # 200 → 누구나 접근 가능
 ```
 
@@ -41,13 +41,13 @@ Cloudflare Zero Trust를 이용해 n8n 앞에 인증 레이어를 추가했다.
 1. Cloudflare 대시보드 → **Zero Trust**
 2. **Access** → **Applications** → **Add an application**
 3. **Self-hosted** 선택
-4. Application domain: `n8n.rootshift.dev`
+4. Application domain: `n8n.example.com`
 5. Policy 추가:
    - Action: `Allow`
    - Selector: `Emails`
    - Value: 허용할 이메일 주소
 
-이제 `n8n.rootshift.dev` 접속 시 Cloudflare 인증 페이지가 먼저 뜬다. 등록된 이메일로 구글 로그인해야만 n8n에 접근할 수 있다.
+이제 `n8n.example.com` 접속 시 Cloudflare 인증 페이지가 먼저 뜬다. 등록된 이메일로 구글 로그인해야만 n8n에 접근할 수 있다.
 
 ```
 외부 접속
@@ -113,7 +113,7 @@ rightValue: [내 chat_id]
 자동화 구축기를 블로그에 올리면서 실제 n8n 도메인을 그대로 썼다.
 
 ```bash
-docker run -e N8N_HOST="n8n.rootshift.dev" ...
+docker run -e N8N_HOST="n8n.example.com" ...
 ```
 
 도메인이 노출되면 공격 대상이 특정된다. `n8n.example.com` 같은 플레이스홀더로 교체했다.

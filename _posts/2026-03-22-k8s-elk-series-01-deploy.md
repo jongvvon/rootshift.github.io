@@ -344,4 +344,4 @@ curl http://localhost:9200/_cat/indices
 
 ## 다음 편
 
-6.x vs 8.x 버전 차이 정리 + 현업 ELK와 구조 비교
+6.x vs 8.x 버전 차이 정리 + 물리 서버 ELK와 구조 비교
